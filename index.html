@@ -1,0 +1,29 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RescueMesh · Dispatch</title><link rel=stylesheet href=style.css>
+<a class=skip href="#dispatchControls">Skip to dispatch</a><header><nav><a href="/" class="brand"><strong><svg viewBox="0 0 40 40" width="38" height="38" fill="none"><rect width="40" height="40" rx="12" fill="#077255"/><path d="M9 26Q9 10 29 10Q31 29 14 30M11 30L25 16" stroke="#c5fb85" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="24" r="3" fill="white"/><circle cx="15" cy="16" r="3" fill="white"/></svg>RescueMesh</strong></a>
+<div class=tabs><button id=home class=current data-i=layout-dashboard>Dispatch</button><button id=partners data-i=network>Partners</button><button id=kit data-i=box>RescueKit</button></div><span class=local><i></i> Local demo</span><button id=reset title="Reset dispatch" aria-label="Reset dispatch" data-i=rotate-ccw></button></nav></header>
+<main id=workspace tabindex=-1>
+<div id="welcome">
+<div class="pitch">
+<div class="eyebrow">FOOD RESCUE &nbsp; / &nbsp; OPEN AGENTIC WEB</div>
+<h1>180 meals.<br><em>45 minutes.</em></h1>
+<p>Garden Hotel has food to spare, but nearby shelters can only take 120 meals. Can three independent websites help place the last 60?</p>
+<div class="choices"><a href="/?demo=1">Start guided demo &nbsp; →</a><button id="openPlan">Open dispatch</button></div>
+<small>Guided scenario · No account or API key needed</small>
+</div><img width="640" height="430" src="town.svg" alt="A food rescue van travels from the hotel across town.">
+</div>
+<div id="guide" hidden>
+<div aria-live="polite"><div class="eyebrow" id="step"></div><h2 id="prompt"></h2><p id="explain"></p></div>
+<div class="choices"><button id="nextStep"></button><a href="/#dispatch" id="exitTour">Exit demo</a></div>
+</div>
+<div id=dispatchControls tabindex=-1 class="line hero"><div><div class=eyebrow>DISPATCH SANDBOX &nbsp; / &nbsp; RM-001</div><div class=headline><h1 id=title></h1><span id=state></span></div></div>
+<div class=actions><small id=networkNote aria-live=polite></small><button id=edit data-i=pencil>Edit donation</button><button class=primary id=run data-i=radar>Run network</button></div></div>
+<section id=stats></section>
+<article><aside class=mapcard><div class=line><h2>Delivery map</h2><small>Illustrative routes</small><button id=expand title="Expand map" aria-label="Expand map" data-i=maximize-2></button></div>
+<div id=map role=group aria-label="Illustrative delivery map. Route assignments are listed in Meal allocation."></div><footer><span><i></i>Pickup</span><span><i></i>Recipient</span><span><em></em> Proposed route</span></footer></aside>
+<aside class=box><div class=line><h2>Meal allocation</h2><button id=add data-i=plus>Partner</button></div><div id=rows></div><p id=message></p><button class=primary id=approve></button></aside></article>
+<aside class=advisor><div class=aiicon data-i=sparkles></div><div><h2>Dispatch advisor <small id=mode>Local AI</small></h2><div id=advice aria-live=polite>Check your plan for bottlenecks and get a suggested next step.</div></div><button disabled id=review data-i=sparkles>Review plan</button></aside>
+<aside class=bottom><div class=line><h2>Volunteer drivers</h2><small>One trip per driver · 120 meals max</small></div><div id=drivers></div></aside>
+<aside class=bottom><div class=line><h2>Network activity</h2><a target=_blank rel=noopener href="/agent-manifest.json">View manifest ↗</a></div><div class=body><div id=feedback aria-live=polite>Run the network to discover more recipients. Each site requires your consent.</div><details><summary>Execution trace</summary><pre id=log></pre></details></div></aside>
+<p class=note>Local simulation · Sample travel times · No orders or messages are sent</p></main>
+<dialog aria-labelledby=heading><form><div class=line><h2 id=heading></h2><button type=button id=closeBtn aria-label=Close data-i=x></button></div><div id=fields></div><p id=error role=alert></p><button class=primary id=submitBtn></button></form></dialog>
+<script type=module src=app.js></script><script type=module src=agents.js></script><script type=module src=story.js></script></html>

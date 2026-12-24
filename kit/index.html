@@ -1,0 +1,57 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RescueKit · Agent builder</title>
+<link rel=stylesheet href="/style.css"><link rel=stylesheet href="/kit/kit.css">
+<header><nav><strong><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#09684f"/><path d="M8 13L18 7L28 13V24L18 30L8 24ZM8 13L18 19L28 13M18 19V30M13 10L23 16" stroke="#cdffa8" fill="none" stroke-width="2"/></svg>RescueKit</strong><div class=tabs><a href="#build">Builder</a><a href="#validate">Validator</a><a href="#docs">Developer guide</a></div><a href="/">← Dispatch</a></nav></header>
+<main>
+<section id=build>
+<div class=eyebrow>DEVELOPER TOOLS &nbsp; / &nbsp; 01</div>
+<h1>Build a community agent</h1>
+<p>Publish a donation or report capacity. Your project runs locally without an API key.</p>
+<article>
+<aside class=editor>
+<div class=steps><b>1 &nbsp; Profile</b><b>2 &nbsp; Access</b><b>3 &nbsp; Export</b></div>
+<form id=builder>
+<fieldset>
+<h2>What does your organization do?</h2>
+<div class=roles><label><input type=radio name=role value=recipient checked><b>Recipient</b><span>Accept donated meals</span></label><label><input type=radio name=role value=donor><b>Donor</b><span>Offer surplus meals</span></label></div>
+<label>Organization name<input id=brand maxlength=45 required value="Willow Community Kitchen"></label>
+<label><span id=quantity>Available meal slots</span><input id=count type=number min=1 max=500 required value=60></label>
+</fieldset>
+<fieldset hidden disabled><h2>Choose who can connect</h2>
+<label>Local server port<input id=port type=number min=1024 max=65535 value=8090 required></label>
+<label>Allowed caller origin (optional)<input id=caller type=url placeholder="https://example.org" maxlength=250></label>
+<p>Leave blank to disable remote action calls. An allowed site can read the count through the bridge. Published JSON is visible to everyone.</p></fieldset>
+<fieldset hidden disabled><h2>Ready to run</h2><p>Your ZIP includes a complete browser site, reference runtime, read-only action, manifest, network, licenses and a Node.js server.</p>
+<code id=runline></code><p>Extract all files and run the command from the project folder. Open the printed address.</p>
+<button type=button id=inspect>Open in validator ↗</button>
+<button type=button id=sendPreview>Preview recipient in Dispatch →</button>
+<p id=previewNote>Try your sample capacity in this tab. To connect a running site, choose Partner in Dispatch and enter the server address followed by /intake. Public sites need HTTPS and public JSON with CORS.</p></fieldset>
+<p id=error role=alert></p>
+<div class=buttons><button type=button id=back>Back</button><button class=primary id=next disabled>Loading builder…</button></div></form>
+</aside>
+<aside class=preview>
+<div class=line><span>LIVE PREVIEW</span><small id=type></small></div>
+<h2 id=title></h2><div class=number><b id=amount></b> <span id=units></span></div>
+<div class=wire><b id=agent></b><span>→</span><code id=tool></code></div>
+<p id=sample></p><div id=answer></div>
+<details><summary>Inspect generated JSON</summary><button id=manifestDownload>Manifest ↓</button><button id=networkDownload>Network ↓</button><pre id=code></pre></details>
+</aside>
+</article></section>
+<section id=validate hidden><div class=eyebrow>DEVELOPER TOOLS &nbsp; / &nbsp; 02</div><h1>Check your agent files</h1><p>Paste JSON or load files locally. Use public configuration only. This check never executes uploaded code.</p>
+<aside class=editor><div class=pair><div><label for=m>agent-manifest.json</label><input type=file id=mf accept=".json,application/json"><textarea spellcheck=false id=m aria-label="Manifest JSON"></textarea></div>
+<div><label for=g>Network JSON (optional)</label><input type=file id=gf accept=".json,application/json"><textarea spellcheck=false id=g aria-label="Network JSON"></textarea></div></div>
+<div class=buttons><button id=load>Use builder example</button><button class=primary id=check>Validate files</button></div>
+<div id=report role=status></div></aside>
+<p>Checks the RescueKit JSON profile and one network using the reference runtime. Verify HTTPS, CORS, consent, model requests and live actions separately with the <a href="https://github.com/cognizant-ai-labs/agentic-web/tree/main/conformance">official checker ↗</a>.</p></section>
+<section id=docs hidden><div class=eyebrow>DEVELOPER TOOLS &nbsp; / &nbsp; 03</div><h1>Developer guide</h1>
+<p>From a ZIP file to your first browser agent.</p>
+<aside class=editor><h2>1. Create a starter</h2><p>Choose Recipient to report available slots or Donor to publish surplus meals. Use sample data. Complete the <a href="#build">builder</a> and unzip the download. Use a different port for each site.</p>
+<h2>2. Run on your computer</h2><p>Install Node.js 22 or later. Open a terminal in the extracted folder and run</p><code>node server.js</code>
+<p>Open the exact URL printed by the server. Enter a question and submit. The browser calls a read-only website action. The deterministic router returns its receipt. No paid service, package install or model key is required.</p>
+<h2>3. Change the data</h2><p>Edit <code>metadata.recipient.capacity</code> in intake.json or <code>metadata.donor.meals</code> in donation.json. Refresh and ask again. For live data, replace the fetch in site-actions.js with an authorized read endpoint. Keep secrets out of public files.</p>
+<h2>4. Connect a recipient</h2><p>Open Dispatch and select + Partner. Enter your site origin followed by <code>/intake</code>. Approve both reads. Test a local site from local Dispatch. For public Dispatch use an HTTPS host with CORS. Manual discovery reads metadata only. It does not enroll the site in shared reservations. Donor starters run independently.</p>
+<h2>5. Verify and deploy</h2><p>Check both files in the <a href="#validate">validator</a>. From a clone of <a href="https://github.com/cognizant-ai-labs/agentic-web">agentic-web</a>, run this command with your port.</p>
+<code>node conformance/check_site.mjs http://127.0.0.1:8090/ --local-site --scripted-only</code>
+<p>For hosting, provide an HTTPS chat endpoint, update llm_router.base_url, serve runtime assets with the correct MIME types and enable CORS for public JSON. Allow only trusted caller origins for the action bridge. Run the checker on your public URL without local flags. See the included README for details.</p>
+<h2>Troubleshooting</h2><p>Port busy? Change the port in the manifest and restart. Blank page? Use HTTP through the server instead of opening index.html directly. A missing action usually means the toolbox, manifest and registered function names differ.</p>
+</aside></section>
+</main><script type=module src="/kit/ui.js"></script></html>

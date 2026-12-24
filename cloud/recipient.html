@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-cloud="true">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{name}} · Intake</title>
+<link rel=stylesheet href=style.css>
+<header><nav><strong>RescueKit</strong><a style="margin-left:auto" href="{{dispatch}}/">Open Dispatch →</a></nav></header>
+<main>
+<div class=eyebrow>SAMPLE RECIPIENT &nbsp; / &nbsp; PUBLIC INTAKE NETWORK</div>
+<h1 id=org>{{name}}</h1>
+<div class=intakeCard>
+ <div><div class=eyebrow>AVAILABLE VEGETARIAN MEAL SLOTS</div><output id=amount>…</output><div id=statusText role=status>Reading availability…</div></div>
+ <div><h2>How this site participates</h2>
+ <p>Dispatch can ask this site for its available slots after you give permission. Checking capacity never reserves meals. Active sample holds can change the count.</p>
+ <button id=refresh>Refresh capacity</button></div>
+</div>
+<div id=panel></div>
+<p><a href="/agent-manifest.json">Agent manifest ↗</a> &nbsp; · &nbsp; <a href="/intake.json">Intake network ↗</a></p>
+</main>
+<script type=module src=recipient.js></script>
+<script type=module src=agents.js></script>
+</html>

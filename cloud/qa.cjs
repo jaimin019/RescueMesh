@@ -1,0 +1,101 @@
+const pw=require('playwright'),assert=require('node:assert/strict')
+const url=process.env.DEMO_URL||'http://127.0.0.1:8787'
+async function check(name){
+ const b=await pw[name].launch(name==='chromium'?{channel:'chrome'}:{})
+ try{
+ const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(String(e)))
+ p.on('dialog',d=>d.accept())
+ p.setDefaultTimeout(url.startsWith('https')?65000:9000)
+ const click=s=>p.locator(s).first().click()
+ async function audit(label){
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+' overflow')
+  if(name!=='chromium')return
+  await p.evaluate(require('node:fs').readFileSync(require.resolve('axe-core/axe.min.js'),'utf8'))
+  if(!await p.evaluate(()=>!!window.axe)){console.log('Axe blocked');return}
+  const results=await p.evaluate(async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes.length,v.nodes.slice(0,6).map(n=>n.target.join(' '))]))
+  console.log(label,JSON.stringify(results))
+ }
+ const res=await p.goto(url)
+ console.log(name,b.version(),res.status(),res.headers()['x-content-type-options'])
+ await p.waitForSelector('#question')
+ await p.waitForSelector('#saveDraft',{state:'attached'})
+ await p.waitForSelector('#saved',{state:'attached'})
+ await audit('landing')
+ await p.focus('.pitch a')
+ await p.keyboard.press('Enter')
+ await p.waitForSelector('#nextStep')
+ await p.focus('#nextStep')
+ await p.keyboard.press('Enter')
+ await p.waitForSelector('#step:text("2 OF 4")')
+ console.log(name,await p.innerText('#prompt'),await p.innerText('#networkNote'))
+ assert.equal(await p.locator('.nodes>div[data-state=ok]').count(),4)
+ await audit('tour')
+ await click('#nextStep')
+ await p.waitForSelector('#step:text("3 OF 4")')
+ await click('#nextStep')
+ await p.waitForSelector('#step:text("4 OF 4")')
+ await click('#exitTour')
+ await p.waitForSelector('#question')
+ await p.waitForSelector('#saveDraft',{state:'attached'})
+ await p.waitForSelector('#saved',{state:'attached'})
+ await click('#kit')
+ await p.waitForSelector('#agent:text("intake")')
+ await p.waitForLoadState('load')
+ console.log(name,'Builder ready')
+ await audit('kit')
+ await p.fill('#brand','Willow Community Kitchen')
+ await p.waitForSelector('#next:enabled:text("Continue")')
+ await click('#next')
+ console.log(name,'Builder step',await p.innerText('fieldset:not([hidden]) h2'),await p.textContent('#error'))
+ await p.waitForSelector('#port')
+ await click('#next')
+ await click('#sendPreview')
+ await p.waitForSelector('dialog[open]')
+ await click('#submitBtn')
+ await p.waitForSelector('.partnerPreview')
+ assert.match(await p.innerText('#rows'),/Willow/)
+ await click('#run')
+ await p.waitForSelector('#run:enabled')
+ assert.equal(await p.locator('#rows .row').count(),7)
+ await audit('partner')
+ await click('.partnerPreview button')
+ assert.equal(await p.locator('#rows .row').count(),6)
+ if(url.startsWith('http:')){
+  for(const [port,duplicate] of [[8788,true],[8090,false]]){
+   await click('#add')
+   await p.fill('[name=url]','http://127.0.0.1:'+port+'/intake')
+   await click('#submitBtn')
+   if(duplicate){
+    await p.waitForSelector('#error:not(:empty)')
+    assert.match(await p.innerText('#error'),/already/)
+    await click('#closeBtn')
+   }else{
+    await p.waitForSelector('.partnerPreview')
+    assert.match(await p.innerText('#rows'),/Willow/)
+    console.log(name,await p.innerText('.partnerPreview'))
+   }
+  }
+  await p.route('**/directory',r=>r.fulfill({status:503,body:'offline'}))
+  await click('#run')
+  await p.waitForSelector('#run:enabled')
+  assert.match(await p.innerText('#feedback'),/incomplete/)
+  await p.unroute('**/directory')
+  await click('#run');await p.waitForSelector('#run:enabled')
+  assert.equal(await p.locator('#rows .row').count(),7)
+ }
+ if(url.startsWith('http:')){
+  await p.route('**/storage.js',r=>r.abort())
+  await p.route('**/ledger.js',r=>r.abort())
+  await p.reload()
+  await p.waitForSelector('p[role=alert]:text("Saving approvals unavailable")')
+  await p.waitForSelector('p[role=alert]:text("Donation reservations unavailable")')
+  assert.ok(await p.isDisabled('#approve'))
+  assert.ok(await p.isEnabled('#run'))
+ }
+ assert.deepEqual(errors,[])
+ console.log(name,'PASS')
+ }finally{await b.close()}
+}
+Promise.all((process.argv.slice(2).length?process.argv.slice(2):['chromium','firefox','webkit']).map(n=>check(n).catch(e=>{console.error(n,e);process.exitCode=1})))

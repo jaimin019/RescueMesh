@@ -1,0 +1,15 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Recipient portal</title><link rel=stylesheet href=style.css>
+<header><nav><strong>RescueKit</strong>Recipient portal</nav></header>
+<main><label>LOCAL DEMO / PUBLIC INTAKE NETWORK</label><h1 id=org></h1>
+<aside style="padding:24px"><form id=update><label>Available vegetarian meal slots<input id=amount type=number min=1 max=500 required></label><button>Publish capacity</button></form><p id=statusText></p></aside>
+<div id=panel></div></main>
+<script type=module>
+const site=(await (await fetch('/intake.json')).json()).metadata.recipient
+org.textContent=site.name
+amount.value=site.capacity
+update.onsubmit=async e=>{
+ e.preventDefault()
+ const r=await fetch('/capacity',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({capacity:amount.valueAsNumber})})
+ statusText.textContent=r.ok?'Published. Run the network again to read the update.':'Update failed.'
+}
+</script><script type=module src=agents.js></script></html>

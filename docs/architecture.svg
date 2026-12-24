@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 736" width="1200" height="736" role="img" aria-labelledby="title desc">
+<title id="title">RescueMesh · Four websites, one browser</title>
+<desc id="desc">Dispatch requests three independent capacity reads with permission. The browser proposes routes. Only explicit reservations update the shared sample inventory. RescueKit previews remain separate.</desc>
+<defs>
+ <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#38785f"/></marker>
+ <style>text{font: 18px Arial,sans-serif;fill:#37584c}.title{font:bold 38px Arial;letter-spacing:-1px;fill:#103f34}.head{font:bold 23px Arial;fill:#103f34}.tag{font:bold 14px Arial;letter-spacing:2px;fill:#21694e}.light{fill:white}.lime{fill:#c1f895}.wire{fill:none;stroke:#38785f;stroke-width:3;marker-end:url(#tip)}.box{fill:white;stroke:#c6dccf;stroke-width:2}</style>
+</defs>
+<rect width="1200" height="736" rx="22" fill="#f3f7f2"/>
+<text x="44" y="48" class="tag">RESCUEMESH   /   SYSTEM ARCHITECTURE</text>
+<text x="44" y="101" class="title">Four websites, one browser</text>
+<text x="44" y="150" class="tag">01   DISPATCH</text>
+<text x="786" y="150" class="tag">02   RECIPIENT WEBSITES</text>
+<rect x="44" y="170" width="444" height="325" rx="19" fill="#103f34"/>
+<g transform="translate(72 215)">
+<text class="head light">Browser coordinator</text>
+<text y="42" class="light">Load the manifest and dispatch graph.</text>
+<text y="72" class="light">Ask permission for each partner.</text>
+<path d="M0 101H387" stroke="#5a8d7d"/>
+<text y="139" class="head lime">Route planner</text>
+<text y="178" class="light">Combine replies with three local sites.</text>
+<text y="208" class="light">Check trip times and driver limits.</text>
+<text y="238" class="light">Recalculate after cancellations.</text>
+</g>
+<g class="box"><rect x="786" y="170" width="370" height="95" rx="14"/><rect x="786" y="285" width="370" height="95" rx="14"/><rect x="786" y="400" width="370" height="95" rx="14"/></g>
+<g transform="translate(808 209)">
+<text class="head">Lotus Community Kitchen</text><text y="31">45 slots · 9 minutes</text>
+<text y="115" class="head">Riverbank Pantry</text><text y="146">35 slots · 16 minutes</text>
+<text y="230" class="head">Cedar Community Fridge</text><text y="261">60 slots · 14 minutes</text>
+</g>
+<path d="M706 332V218H782" class="wire"/><path d="M706 332V448H782" class="wire"/>
+<path d="M492 332H782" class="wire" marker-start="url(#tip)"/>
+<text x="595" y="287" text-anchor="middle">Intake request</text><text x="595" y="312" text-anchor="middle">with consent</text>
+<text x="595" y="365" text-anchor="middle">Capacity reply</text>
+<path d="M266 495V568" class="wire"/><path d="M971 495V530H986V568" class="wire"/>
+<text x="286" y="542" class="tag">HOSTED SERVICES</text>
+<rect x="44" y="572" width="330" height="126" rx="15" class="box"/>
+<rect x="390" y="572" width="366" height="126" rx="15" fill="#e0f3d3"/>
+<rect x="772" y="572" width="384" height="126" rx="15" class="box"/>
+<text x="64" y="609" class="head">Workers AI</text><text x="64" y="641">Optional explanations.</text><text x="64" y="668">No booking authority.</text>
+<text x="410" y="609" class="head">RescueKit · separate preview</text><text x="410" y="641">Validate, export or try a sample.</text><text x="410" y="668">No shared inventory access.</text>
+<text x="792" y="609" class="head">Shared D1 sample inventory</text><text x="792" y="641">Partners read available slots.</text><text x="792" y="668">Dispatch writes confirmed holds.</text>
+<path d="M472 495V555H820V568" class="wire"/><text x="585" y="542" class="tag">RESERVE ONLY</text>
+</svg>
